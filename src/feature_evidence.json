@@ -1,0 +1,64 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-chat-message-list-ui-to-support-unlimited-scrolling-whatsapp-like-by-allowing-the-message-area-to-scroll-when-it-overflows-without-breaking-the-input-composer-header-layout",
+      "featureTitle": "Update the chat message list UI to support unlimited scrolling (WhatsApp-like) by allowing the message area to scroll when it overflows, without breaking the input composer/header layout.",
+      "files": [
+        "frontend/src/pages/ChatPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-whatsapp-like-auto-scroll-behavior-auto-scroll-to-the-newest-message-only-when-the-user-is-already-at-near-the-bottom-if-the-user-scrolls-up-to-read-older-messages-new-incoming-messages-must-not-force-scroll-them-back-to-the-bottom",
+      "featureTitle": "Implement WhatsApp-like auto-scroll behavior: auto-scroll to the newest message only when the user is already at/near the bottom; if the user scrolls up to read older messages, new incoming messages must not force-scroll them back to the bottom.",
+      "files": [
+        "frontend/src/hooks/useChatAutoScroll.ts",
+        "frontend/src/pages/ChatPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-remove-the-current-fixed-message-fetch-cap-currently-fetchmessages-passcode-0-100-and-implement-paginated-infinite-loading-so-chat-history-can-grow-without-an-artificial-frontend-limit",
+      "featureTitle": "Remove the current fixed message fetch cap (currently fetchMessages(passcode, 0, 100)) and implement paginated/infinite loading so chat history can grow without an artificial frontend limit.",
+      "files": [
+        "frontend/src/hooks/useChatQueries.ts",
+        "frontend/src/pages/ChatPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

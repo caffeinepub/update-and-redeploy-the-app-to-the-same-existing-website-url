@@ -1,0 +1,17 @@
+{
+  "frontend/src/App.tsx": "Main application component managing view state between calculator and chat screens, handling login/logout session flow.",
+  "frontend/src/pages/SiteDetailsPage.tsx": "Complete site configuration page with Internet Identity login, form for entering site URL and deployment target, validation, and configuration summary display.",
+  "frontend/src/hooks/useSiteDetails.ts": "React Query hook that manages fetching and saving site details (URL and deployment target) from the backend, with error handling and loading states.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder file reserved for additional React Query hooks as the application grows.",
+  "frontend/src/components/Header.tsx": "Application header with branding, logo, and user account dropdown menu showing connected identity with disconnect option.",
+  "frontend/src/components/Footer.tsx": "Footer component with copyright, attribution to caffeine.ai with UTM tracking, and heart icon.",
+  "frontend/src/index.css": "Global styles with clean blue/neutral OKLCH color system for both light and dark modes, replacing the previous warm amber theme.",
+  "frontend/tailwind.config.js": "Tailwind configuration aligned with the warm color palette and custom design tokens from index.css.",
+  "frontend/DEPLOYMENT.md": "Comprehensive deployment documentation explaining how to update existing canisters vs deploy new ones, with troubleshooting and best practices.",
+  "frontend/.env.example": "Example environment variables showing configuration for both update-existing and deploy-new deployment modes.",
+  "frontend/src/pages/CalculatorPage.tsx": "Calculator UI with normal/advanced mode toggle and hidden passcode trigger that authenticates users by verifying backend response matches expected userId before allowing login.",
+  "frontend/src/pages/ChatPage.tsx": "WhatsApp-like chat interface with fixed header and composer, independently scrollable message area, bottom-aware auto-scroll, load-more-on-scroll-up pagination, scroll-to-bottom button, delivery/read receipts, and admin controls.",
+  "frontend/src/hooks/useChatQueries.ts": "React Query hooks managing chat data with polling-based updates, pagination support using fetchLatestMessages for initial load and fetchMessages for loading older history, and passcode-based admin delete with client-side cache management.",
+  "frontend/src/utils/chatFormat.ts": "Utility functions for formatting timestamps, last-seen text, and determining message status (sent/delivered/read) for the two-user chat scenario.",
+  "frontend/src/hooks/useChatAutoScroll.ts": "Custom React hook managing scroll behavior for chat messages, tracking if user is near bottom, providing scroll-to-bottom functionality, and preserving scroll position when prepending older messages."
+}

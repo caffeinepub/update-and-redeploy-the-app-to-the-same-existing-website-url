@@ -1,0 +1,102 @@
+{
+  "kind": "build_request",
+  "title": "Enable unlimited WhatsApp-like chat scrolling with message pagination",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Update the chat message list UI to support unlimited scrolling (WhatsApp-like) by allowing the message area to scroll when it overflows, without breaking the input composer/header layout.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "They can be chat with each other unlimited, if screen get full, they can scroll the screen same like whatsapp"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When the conversation exceeds the visible area, the message list becomes scrollable and the header + message composer remain visible (not pushed off-screen).",
+        "The chat does not visually clip messages; users can scroll up/down to view history."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement WhatsApp-like auto-scroll behavior: auto-scroll to the newest message only when the user is already at/near the bottom; if the user scrolls up to read older messages, new incoming messages must not force-scroll them back to the bottom.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "if screen get full, they can scroll the screen same like whatsapp"
+        ]
+      },
+      "acceptanceCriteria": [
+        "If the user is at/near the bottom and a new message arrives (polling or send), the view scrolls to the latest message.",
+        "If the user has scrolled up, new messages do not change the current scroll position.",
+        "Provide a clear way to return to the bottom (e.g., scrolling back down) and then auto-scroll resumes once back at/near the bottom."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Remove the current fixed message fetch cap (currently fetchMessages(passcode, 0, 100)) and implement paginated/infinite loading so chat history can grow without an artificial frontend limit.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "They can be chat with each other unlimited"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The frontend loads the most recent messages initially and can load older messages on demand (e.g., when scrolling to the top).",
+        "The frontend does not request or render only the first 100 messages as a hard limit; older history remains accessible via pagination.",
+        "No breaking changes to existing chat flows (sending, polling updates, last-seen, delivery/read marking, admin delete-all)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a backend query API that supports fetching the latest messages efficiently for pagination (e.g., fetch the last N messages and then fetch older pages), while keeping existing fetchMessages(passcode, offset, limit) behavior intact for compatibility.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "They can be chat with each other unlimited"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new query method exists that allows the frontend to request messages from the end of the chat history (latest-first paging) without needing to download the entire history.",
+        "Existing method fetchMessages(passcode, offset, limit) continues to work unchanged.",
+        "Invalid passcodes still trap with the same unauthorized behavior pattern as current chat methods."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo (no additional backend services).",
+    "Do not edit files under frontend/src/components/ui (read-only UI components must be composed, not modified).",
+    "Use English for any user-facing text."
+  ],
+  "nonGoals": [
+    "Adding real-time transport (e.g., WebSockets) instead of polling.",
+    "Adding multi-room/group chat or more than the current passcode-based users.",
+    "Changing authentication approach beyond the existing passcode-based chat session flow."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

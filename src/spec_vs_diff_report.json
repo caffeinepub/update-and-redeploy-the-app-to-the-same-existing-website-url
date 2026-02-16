@@ -1,0 +1,42 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-16T13:54:24.774Z",
+  "summary": "Frontend implements scrollable chat area, bottom-aware auto-scroll with a scroll-to-bottom affordance, and older-message loading on scroll-up. Frontend also switches initial message load to a new backend method `fetchLatestMessages`, but the diff summary does not show that the backend actually implements this new query API while keeping `fetchMessages` intact. Backend changes also include new user profile/user info APIs that were not requested by the BuildRequest.",
+  "missing_requirements": [
+    {
+      "id": "REQ-4",
+      "requirement": "Add a backend query API that supports fetching the latest messages efficiently for pagination (e.g., fetch the last N messages and then fetch older pages), while keeping existing fetchMessages(passcode, offset, limit) behavior intact for compatibility.",
+      "reason": "Frontend code calls `actor.fetchLatestMessages(...)`, but the provided backend diff excerpt does not show any new `fetchLatestMessages` (or equivalent latest-from-end pagination query) implementation, nor evidence that existing `fetchMessages` is preserved unchanged. Because `backend/main.mo` is truncated, this requirement cannot be confirmed from the diff summary.",
+      "evidence": [
+        "frontend/src/hooks/useChatQueries.ts",
+        "backend/main.mo (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added user profile APIs (getCallerUserProfile, getUserProfile, saveCallerUserProfile) with authorization checks.",
+      "reason": "Not requested in any REQ; BuildRequest is specifically about chat scrolling/pagination and a new chat message pagination query.",
+      "evidence": [
+        "backend/main.mo (truncated)"
+      ]
+    },
+    {
+      "description": "Added user info/site configuration system (addUserInfo/removeUserInfo/isUserRegistered/getUserSiteUrl/getUserDeploymentTarget).",
+      "reason": "Not requested in any REQ; unrelated to chat scrolling/pagination scope.",
+      "evidence": [
+        "backend/main.mo (truncated)"
+      ]
+    }
+  ],
+  "confidence": 0.64,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/hooks/useChatAutoScroll.ts",
+    "frontend/src/hooks/useChatQueries.ts",
+    "frontend/src/pages/ChatPage.tsx",
+    "project_state.json"
+  ]
+}

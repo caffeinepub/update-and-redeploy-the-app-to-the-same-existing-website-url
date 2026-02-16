@@ -1,2 +1,3 @@
-# update-and-redeploy-the-app-to-the-same-existing-website-url
-Exported from Caffeine project: Update and redeploy the app to the same existing website URL
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

@@ -1,0 +1,64 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "WhatsApp-like scroll + bottom-aware auto-scroll + paginated message loading",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Make the chat message list independently scrollable while keeping the header and composer fixed in view.",
+      "acceptanceCriteria": [
+        "When the conversation exceeds the visible area, the message list becomes scrollable and the header + message composer remain visible (not pushed off-screen).",
+        "The chat does not visually clip messages; users can scroll up/down to view history."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ChatPage.tsx",
+          "operation": "modify",
+          "description": "Restructure the chat layout so the message region is the only scrolling container (e.g., flex column with a fixed header and fixed composer, and a middle message list with overflow scrolling). Replace/refactor the current ScrollArea usage if needed to ensure the ref targets the actual scroll container. Use existing shadcn-ui primitives (Card, Button, Input) for layout/composer and verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement bottom-aware auto-scroll so new messages only scroll the view when the user is already at/near the bottom.",
+      "acceptanceCriteria": [
+        "If the user is at/near the bottom and a new message arrives (polling or send), the view scrolls to the latest message.",
+        "If the user has scrolled up, new messages do not change the current scroll position.",
+        "Provide a clear way to return to the bottom (e.g., scrolling back down) and then auto-scroll resumes once back at/near the bottom."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useChatAutoScroll.ts",
+          "operation": "create",
+          "description": "Create a small React hook to track whether the user is at/near the bottom of a scroll container (with a threshold), expose helpers to scroll to bottom, and support preserving the user’s scroll position when the message list changes. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ChatPage.tsx",
+          "operation": "modify",
+          "description": "Wire bottom-aware auto-scroll: measure user scroll position on scroll events, auto-scroll only when at/near bottom (and optionally after the local user sends a message), and avoid force-scrolling when the user has scrolled up. Add a clear in-UI affordance to return to the latest message (e.g., a 'Jump to latest' button anchored within the chat UI) using shadcn-ui Button and verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Remove the hardcoded 100-message cap and implement paginated/infinite loading so older chat history can be loaded on demand.",
+      "acceptanceCriteria": [
+        "The frontend loads the most recent messages initially and can load older messages on demand (e.g., when scrolling to the top).",
+        "The frontend does not request or render only the first 100 messages as a hard limit; older history remains accessible via pagination.",
+        "No breaking changes to existing chat flows (sending, polling updates, last-seen, delivery/read marking, admin delete-all)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useChatQueries.ts",
+          "operation": "modify",
+          "description": "Replace the fixed fetchMessages(passcode, 0, 100) behavior with a paginated/infinite strategy that initially loads the most recent messages (use the available backend capability for latest-first retrieval) and can request older messages on demand (e.g., via increasing-window or page-based loading). Keep existing polling behavior for new messages, and keep last-seen + delivery/read marking + send + delete-all behavior intact. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ChatPage.tsx",
+          "operation": "modify",
+          "description": "Add UI wiring to trigger loading older messages when the user scrolls near the top of the message list, including a loading indicator/state. Preserve scroll position when prepending older messages so the visible content does not jump. Ensure existing send/poll flows still work while paging. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}
